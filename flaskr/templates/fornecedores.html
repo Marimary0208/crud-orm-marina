@@ -3,44 +3,44 @@
 {% block title %}Fornecedores{% endblock %}
 
 {% block content %}
-Cadastrar Fornecedor
+<h2>Cadastrar Fornecedor</h2>
+<form action="/web/fornecedores" method="POST">
+    <label>Nome da Empresa:</label>
+    <input type="text" name="nome_empresa" required>
 
-    Nome da Empresa:
-    
+    <label>Contato:</label>
+    <input type="text" name="contato" required>
 
-    Contato:
-    
+    <button type="submit">Salvar Fornecedor</button>
+</form>
 
-    Salvar Fornecedor
-
-
-Lista de Fornecedores
-
+<h2>Lista de Fornecedores</h2>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Empresa</th>
+            <th>Contato</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
         {% for f in fornecedores %}
-        
+        <tr>
+            <td>{{ f.id }}</td>
+            <td>{{ f.nome_empresa }}</td>
+            <td>{{ f.contato }}</td>
+            <td>
+                <form action="/web/fornecedores/{{ f.id }}/deletar" method="POST" style="display:inline; padding:0; border:none;">
+                    <button type="submit" style="background:red; padding:4px 8px; color:white;">Deletar</button>
+                </form>
+            </td>
+        </tr>
         {% else %}
-        
+        <tr>
+            <td colspan="4">Nenhum fornecedor cadastrado.</td>
+        </tr>
         {% endfor %}
-    
-    
-        
-            ID
-            Empresa
-            Contato
-            Ações
-        
-    
-    
-            {{ f.id }}
-            {{ f.nome_empresa }}
-            {{ f.contato }}
-            
-                
-                    Deletar
-                
-            
-        
-            Nenhum fornecedor cadastrado.
-        
-
+    </tbody>
+</table>
 {% endblock %}

@@ -3,64 +3,64 @@
 {% block title %}Produtos{% endblock %}
 
 {% block content %}
-Cadastrar Produto
+<h2>Cadastrar Produto</h2>
+<form action="/web/produtos" method="POST">
+    <label>Nome do Produto:</label>
+    <input type="text" name="nome" required>
 
-    Nome do Produto:
-    
+    <label>Estoque Inicial:</label>
+    <input type="number" name="quantidade_estoque" value="0" required>
 
-    Estoque Inicial:
-    
+    <label>Preço de Custo (R$):</label>
+    <input type="number" step="0.01" name="preco_custo" required>
 
-    Preço de Custo (R$):
-    
+    <label>Preço de Venda (R$):</label>
+    <input type="number" step="0.01" name="preco_venda" required>
 
-    Preço de Venda (R$):
-    
-
-    Fornecedor:
-    
-        Selecione um fornecedor
+    <label>Fornecedor:</label>
+    <select name="fornecedor_id" required>
+        <option value="">Selecione um fornecedor</option>
         {% for f in fornecedores %}
-        {{ f.nome_empresa }}
+            <option value="{{ f.id }}">{{ f.nome_empresa }}</option>
         {% endfor %}
-    
+    </select>
 
-    Salvar Produto
+    <button type="submit">Salvar Produto</button>
+</form>
 
-
-Lista de Produtos
-
+<h2>Lista de Produtos</h2>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Qtd</th>
+            <th>Custo</th>
+            <th>Venda</th>
+            <th>Fornecedor</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
         {% for p in produtos %}
-        
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.nome }}</td>
+            <td>{{ p.quantidade_estoque }}</td>
+            <td>R$ {{ "%.2f"|format(p.preco_custo) }}</td>
+            <td>R$ {{ "%.2f"|format(p.preco_venda) }}</td>
+            <td>{{ p.fornecedor.nome_empresa }}</td>
+            <td>
+                <form action="/web/produtos/{{ p.id }}/deletar" method="POST" style="display:inline; padding:0; border:none;">
+                    <button type="submit" style="background:red; padding:4px 8px; color:white;">Deletar</button>
+                </form>
+            </td>
+        </tr>
         {% else %}
-        
+        <tr>
+            <td colspan="7">Nenhum produto cadastrado.</td>
+        </tr>
         {% endfor %}
-    
-    
-        
-            ID
-            Nome
-            Qtd
-            Custo
-            Venda
-            Fornecedor
-            Ações
-        
-    
-    
-            {{ p.id }}
-            {{ p.nome }}
-            {{ p.quantidade_estoque }}
-            R$ {{ "%.2f"|format(p.preco_custo) }}
-            R$ {{ "%.2f"|format(p.preco_venda) }}
-            {{ p.fornecedor.nome_empresa }}
-            
-                
-                    Deletar
-                
-            
-        
-            Nenhum produto cadastrado.
-        
-
+    </tbody>
+</table>
 {% endblock %}
