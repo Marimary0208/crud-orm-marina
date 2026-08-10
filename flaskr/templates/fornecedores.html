@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Fornecedores{% endblock %}
+
+{% block content %}
+Cadastrar Fornecedor
+
+    Nome da Empresa:
+    
+
+    Contato:
+    
+
+    Salvar Fornecedor
+
+
+Lista de Fornecedores
+
+        {% for f in fornecedores %}
+        
+        {% else %}
+        
+        {% endfor %}
+    
+    
+        
+            ID
+            Empresa
+            Contato
+            Ações
+        
+    
+    
+            {{ f.id }}
+            {{ f.nome_empresa }}
+            {{ f.contato }}
+            
+                
+                    Deletar
+                
+            
+        
+            Nenhum fornecedor cadastrado.
+        
+
+{% endblock %}

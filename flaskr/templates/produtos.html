@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Produtos{% endblock %}
+
+{% block content %}
+Cadastrar Produto
+
+    Nome do Produto:
+    
+
+    Estoque Inicial:
+    
+
+    Preço de Custo (R$):
+    
+
+    Preço de Venda (R$):
+    
+
+    Fornecedor:
+    
+        Selecione um fornecedor
+        {% for f in fornecedores %}
+        {{ f.nome_empresa }}
+        {% endfor %}
+    
+
+    Salvar Produto
+
+
+Lista de Produtos
+
+        {% for p in produtos %}
+        
+        {% else %}
+        
+        {% endfor %}
+    
+    
+        
+            ID
+            Nome
+            Qtd
+            Custo
+            Venda
+            Fornecedor
+            Ações
+        
+    
+    
+            {{ p.id }}
+            {{ p.nome }}
+            {{ p.quantidade_estoque }}
+            R$ {{ "%.2f"|format(p.preco_custo) }}
+            R$ {{ "%.2f"|format(p.preco_venda) }}
+            {{ p.fornecedor.nome_empresa }}
+            
+                
+                    Deletar
+                
+            
+        
+            Nenhum produto cadastrado.
+        
+
+{% endblock %}
